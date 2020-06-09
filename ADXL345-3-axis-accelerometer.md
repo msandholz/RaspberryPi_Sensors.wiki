@@ -19,7 +19,7 @@
 > Specification: https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL345.pdf
 
 ## Register
-![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/Registermap-ADXL345-accelerometer.png)
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Registermap.png)
 
 ### Adress of ADXL345
 The adress of ADXL345 is `0x53`
@@ -34,6 +34,10 @@ DEVICE_ADDRESS = 0x53
 
 ### BW_RATE (Sampling Time Selection Register)
 The register of BW_Rate is `0x2c`
+
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-BW-RATE.png)
+
+
 
 ```
 SAMPLE CODE SNIPPET:
