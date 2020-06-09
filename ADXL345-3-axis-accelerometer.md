@@ -95,9 +95,7 @@ A setting of 1 in the justify bit selects left-justified (MSB) mode, and a setti
 SAMPLE CODE SNIPPET:
 
 # Select data format register: 0x31
-# { 0x08 (hex) = 0000 1000 (bin) } Self test disabled, 4-wire interface
-
-# Full resolution, Range = +/-2g
+# { 0x08 (hex) = 0000 1000 (bin) } Self test disabled, 4-wire interface, Full resolution, Range = +/-2g
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x31, 0x08)
 ```
 
