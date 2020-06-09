@@ -68,10 +68,10 @@ SAMPLE CODE SNIPPET:
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ```
 
-### DATA_FORMAT (Data Format Control)
+## DATA_FORMAT (Data Format Control)
 The register of BW_Rate is `0x31`
 
-
+![](images/ADXL345-Data_Format.png)
 
 ```
 SAMPLE CODE SNIPPET:
