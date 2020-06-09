@@ -40,8 +40,8 @@ The register of BW_Rate is `0x2c`
 ```
 SAMPLE CODE SNIPPET:
 
-# Select bandwidth rate register: 0x2C
-# 0x0A = Normal mode, Output data rate = 100 Hz { 1010(bin) = 0x0A(hex) }
+# Select bandwidth rate register: 0x2C , 0x0A(hex)=0000 1010(bin)
+# Normal mode, Output data rate = 100 Hz 
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2C, 0x0A) 
 ```
 
@@ -62,8 +62,8 @@ For even lower power operation, standby mode can be used. Instandby mode, curren
 ```
 SAMPLE CODE SNIPPET:
 
-# Select power control register: 0x2D
-# Auto Sleep disable { 0x08 (hex) = 1000 (bin) }
+# Select power control register: 0x2D, 0x08(hex)=0000 1000(bin)
+# Auto Sleep disable 
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ```
 
@@ -94,8 +94,8 @@ A setting of 1 in the justify bit selects left-justified (MSB) mode, and a setti
 ```
 SAMPLE CODE SNIPPET:
 
-# Select data format register: 0x31
-# { 0x08 (hex) = 0000 1000 (bin) } Self test disabled, 4-wire interface, Full resolution, Range = +/-2g
+# Select data format register: 0x31, 0x08(hex)=0000 1000(bin)
+# Self test disabled, 4-wire interface, Full resolution, Range = +/-2g
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x31, 0x08)
 ```
 
