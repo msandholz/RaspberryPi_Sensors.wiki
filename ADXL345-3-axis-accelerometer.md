@@ -24,6 +24,13 @@
 ### Adress of ADXL345
 The adress of ADXL345 is `0x53`
 
+```
+_**SAMPLE-CODE:**_
+
+import smbus
+i2c_bus = smbus.SMBus(1)    # 0 = /dev/i2c-0 (port I2C0), 1 = /dev/i2c-1 (port I2C1)
+DEVICE_ADDRESS = 0x53  
+```
 
 ### BW_RATE (Sampling Time Selection Register)
 
