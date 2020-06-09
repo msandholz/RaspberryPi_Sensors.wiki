@@ -71,12 +71,30 @@ bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ## DATA_FORMAT (Data Format Control)
 The register of BW_Rate is `0x31`
 
-![](images/ADXL345-Data_Format.png)
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Data_Format.png)
+
+**SELF_TEST Bit**
+A setting of 1 in the SELF_TEST bit applies a self-test force to the sensor, causing a shift in the output data. A value of 0 disables the self-test force.
+
+**SPI Bit** 
+A value of 1 in the SPI bit sets the device to 3-wire SPI mode, and a value of 0 sets the device to 4-wire SPI mode. 
+
+**INT_INVERT Bit**
+A value of 0 in the INT_INVERT bit sets the interrupts to active high, and a value of 1 sets the interrupts to active low.
+
+**FULL_RES Bit**
+When this bit is set to a value of 1, the device is in full resolution mode, where the output resolution increases with the g range set by the range bits to maintain a 4 mg/LSB scale factor. When the FULL_RES bit is set to 0, the device is in 10-bit mode, and the range bits determine the maximum g range and scale factor.
+
+**Justify Bit **
+A setting of 1 in the justify bit selects left-justified (MSB) mode, and a setting of 0 selects right-justified mode with sign extension.
+
+**Range Bits **
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Range.png)
 
 ```
 SAMPLE CODE SNIPPET:
 
-# Select data format register, 0x31(49)
+# Select data format register: 0x31
 # 0x08(08) Self test disabled, 4-wire interface
 
 # Full resolution, Range = +/-2g
@@ -84,13 +102,7 @@ bus.write_byte_data(_DEVICE_ADDRESS_, 0x31, 0x08)
 ```
 
 
-
-
-
-
-
-
-### DATAX (X-Axis Data)
+## DATAX (X-Axis Data)
 Reading acceleration on x-axis in register LSB `0x32` and MSB `0x33`
 
 ```
@@ -107,7 +119,7 @@ if xAccl > 511 :
     xAccl -= 1024
 ```
 
-### DATAY (Y-Axis Data)
+## DATAY (Y-Axis Data)
 Reading acceleration on y-axis in register LSB `0x34` and MSB `0x35`
 
 ```
@@ -124,7 +136,7 @@ if yAccl > 511 :
     yAccl -= 1024
 ```
 
-### DATAZ (Z-Axis Data)
+## DATAZ (Z-Axis Data)
 Reading acceleration on z-axis in register LSB `0x36` and MSB `0x37`
 
 ```
@@ -142,6 +154,6 @@ if yAccl > 511 :
 ```
 
 
-### INT_ENABLE (Interrupt Enable Control)
+## INT_ENABLE (Interrupt Enable Control)
 
-### INT_Source (Source of Interrupts)
+## INT_Source (Source of Interrupts)
