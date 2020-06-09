@@ -111,6 +111,8 @@ bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ### POWER_CTL (Power-Saving Features Control)
 The register of POWER_CTL is `0x2d`
 
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-POWER_CTL.png)
+
 ```
 SAMPLE CODE SNIPPET:
 
