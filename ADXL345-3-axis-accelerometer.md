@@ -35,7 +35,7 @@ DEVICE_ADDRESS = 0x53
 ### BW_RATE (Sampling Time Selection Register)
 The register of BW_Rate is `0x2c`
 
-![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-BW-RATE.png)
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-BW_Rate.png)
 
 
 
