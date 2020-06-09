@@ -1,6 +1,5 @@
 # ADXL345 3-axis accelerometer
-
-##FEATURES:
+## FEATURES:
 * Ultralow power: as low as 23 µA in measurement mode and 0.1 µA in standby mode at VS = 2.5 V (typical)
 * Power consumption scales automatically with bandwidth
 * User-selectable resolution
