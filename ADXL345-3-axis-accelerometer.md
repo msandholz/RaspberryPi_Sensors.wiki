@@ -25,14 +25,25 @@
 The adress of ADXL345 is `0x53`
 
 ```
-_**SAMPLE-CODE:**_
+SAMPLE CODE SNIPPET:
 
 import smbus
-i2c_bus = smbus.SMBus(1)    # 0 = /dev/i2c-0 (port I2C0), 1 = /dev/i2c-1 (port I2C1)
+i2c_bus = smbus.SMBus(1)    # Get I2C bus: 0 = /dev/i2c-0 , 1 = /dev/i2c-1
 DEVICE_ADDRESS = 0x53  
 ```
 
 ### BW_RATE (Sampling Time Selection Register)
+The register of BW_Rate is `0x2c`
+
+```
+SAMPLE CODE SNIPPET:
+
+# Select bandwidth rate register: 0x2C
+# 0x0A = Normal mode, Output data rate = 100 Hz
+bus.write_byte_data(_DEVICE_ADDRESS_, 0x2C, 0x0A) 
+```
+
+
 
 ### DATAX (X-Axis Data)
 
