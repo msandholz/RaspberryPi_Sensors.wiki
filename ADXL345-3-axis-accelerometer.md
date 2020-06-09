@@ -73,7 +73,6 @@ The register of BW_Rate is `0x31`
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Data_Format.png)
 
 **SELF_TEST Bit**
-
 A setting of 1 in the SELF_TEST bit applies a self-test force to the sensor, causing a shift in the output data. A value of 0 disables the self-test force.
 
 **SPI Bit**
@@ -85,10 +84,11 @@ A value of 0 in the INT_INVERT bit sets the interrupts to active high, and a val
 **FULL_RES Bit**
 When this bit is set to a value of 1, the device is in full resolution mode, where the output resolution increases with the g range set by the range bits to maintain a 4 mg/LSB scale factor. When the FULL_RES bit is set to 0, the device is in 10-bit mode, and the range bits determine the maximum g range and scale factor.
 
-**Justify Bit **
+**Justify Bit**
 A setting of 1 in the justify bit selects left-justified (MSB) mode, and a setting of 0 selects right-justified mode with sign extension.
 
-**Range Bits **
+**Range Bits**
+
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Range.png)
 
 ```
