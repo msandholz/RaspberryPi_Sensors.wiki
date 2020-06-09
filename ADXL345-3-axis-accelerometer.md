@@ -69,8 +69,8 @@ Reading acceleration on y-axis in register LSB `0x34` and MSB `0x35`
 SAMPLE CODE SNIPPET:
 
 # Read data back from Y-Axis LSB (0x34) and Y-Axis MSB (0x35)
-data0 = bus.read_byte_data(0x53, 0x34)
-data1 = bus.read_byte_data(0x53, 0x35)
+data0 = bus.read_byte_data(_DEVICE_ADDRESS_, 0x34)
+data1 = bus.read_byte_data(_DEVICE_ADDRESS_, 0x35)
 
 # Convert the data to 10-bits
 yAccl = ((data1 & 0x03) * 256) + data0
@@ -86,8 +86,8 @@ Reading acceleration on z-axis in register LSB `0x36` and MSB `0x37`
 SAMPLE CODE SNIPPET:
 
 # Read data back from Y-Axis LSB (0x36) and Y-Axis MSB (0x37)
-data0 = bus.read_byte_data(0x53, 0x36)
-data1 = bus.read_byte_data(0x53, 0x37)
+data0 = bus.read_byte_data(_DEVICE_ADDRESS_, 0x36)
+data1 = bus.read_byte_data(_DEVICE_ADDRESS_, 0x37)
 
 # Convert the data to 10-bits
 yAccl = ((data1 & 0x03) * 256) + data0
@@ -97,8 +97,29 @@ if yAccl > 511 :
 ```
 
 ### DATA_FORMAT (Data Format Control)
+The register of BW_Rate is `0x2c`
+
+```
+SAMPLE CODE SNIPPET:
+
+# Select power control register 0x2D
+# 0x08 Auto Sleep disable
+
+bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
+```
 
 ### POWER_CTL (Power-Saving Features Control)
+The register of POWER_CTL is `0x2d`
+
+```
+SAMPLE CODE SNIPPET:
+
+# Select power control register 0x2D
+# 0x08 Auto Sleep disable
+
+bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
+```
+
 
 ### INT_ENABLE (Interrupt Enable Control)
 
