@@ -41,6 +41,7 @@ The register of BW_Rate is `0x2c`
 A setting of 0 in the LOW_POWER bit selects normal operation, and a setting of 1 selects reduced power operation, which has somewhat higher noise (see the Power Modes section for details).
 
 **Rate Bits**
+
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-BW_Rate.png)
 
 ```
@@ -54,16 +55,36 @@ bus.write_byte_data(_DEVICE_ADDRESS_, 0x2C, 0x0A)
 ## POWER_CTL (Power-Saving Features Control)
 The register of POWER_CTL is `0x2d`
 
-![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Power_CTL.png)
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-0x2d.png)
 
-**Auto Sleep Mode**
-Additional power can be saved if the ADXL345 automatically switches to sleep mode during periods of inactivity. To enable
-this feature, set the THRESH_INACT register (Address 0x25) and the TIME_INACT register (Address 0x26) each to a value
-that signifies inactivity (the appropriate value depends on the application), and then set the AUTO_SLEEP bit (Bit D4) and the link bit (Bit D5) in the POWER_CTL register (Address 0x2D).
-Current consumption at the sub-12.5 Hz data rates that are used in this mode is typically 23 µA for a VS of 2.5 V.
+**Link Bit**
+A setting of 1 in the link bit with both the activity and inactivity functions enabled delays the start of the activity function until inactivity is detected. After activity is detected, inactivity detection begins, preventing the detection of activity. This bit serially links the activity and inactivity functions. When this bit is set to 0, the inactivity and activity functions are concurrent. Additional information can be found in the Link Mode section. When clearing the link bit, it is recommended that the part be placed into standby mode and then set back to measurement mode with a subsequent write. This is done to ensure that the device is properly biased if sleep mode is manually disabled; otherwise, the first few samples of data after the link bit is cleared may have additional noise, especially if the device was asleep when the bit was cleared.
 
-**Standby Mode**
-For even lower power operation, standby mode can be used. Instandby mode, current consumption is reduced to 0.1 µA (typical). In this mode, no measurements are made. Enter standby mode by clearing the measure bit (Bit D3) in the POWER_CTL register (Address 0x2D). Placing the device into standby mode preserves the contents of FIFO.
+**AUTO_SLEEP Bit**
+If the link bit is set, a setting of 1 in the AUTO_SLEEP bit enables the auto-sleep functionality. In this mode, the ADXL345 automatically switches to sleep mode if the inactivity function is enabled and inactivity is detected (that is, when acceleration is below the THRESH_INACT value for at least the time indicated by TIME_INACT). If activity is also enabled, the ADXL345 automatically wakes up from sleep after detecting activity and returns to operation at the output data rate set in the BW_RATE register. A setting of 0 in the AUTO_SLEEP bit disables automatic switching to sleep mode. See the description of the Sleep Bit in this section for more information on sleep mode. 
+
+**Measure Bit** A setting of 0 in the measure bit places the part into standby mode, and a setting of 1 places the part into measurement mode. The ADXL345 powers up in standby mode with minimum power consumption.
+
+**Sleep Bit**
+A setting of 0 in the sleep bit puts the part into the normal mode
+of operation, and a setting of 1 places the part into sleep mode.
+Sleep mode suppresses DATA_READY, stops transmission of data
+to FIFO, and switches the sampling rate to one specified by the
+wakeup bits. In sleep mode, only the activity function can be used.
+When the DATA_READY interrupt is suppressed, the output
+data registers (Register 0x32 to Register 0x37) are still updated
+at the sampling rate set by the wakeup bits (D1:D0).
+When clearing the sleep bit, it is recommended that the part be
+placed into standby mode and then set back to measurement
+mode with a subsequent write. This is done to ensure that the
+device is properly biased if sleep mode is manually disabled;
+otherwise, the first few samples of data after the sleep bit is
+cleared may have additional noise, especially if the device was
+asleep when the bit was cleared.
+
+**Wakeup Bits **
+
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Wakeup_Bits.png)
 
 ```
 SAMPLE CODE SNIPPET:
