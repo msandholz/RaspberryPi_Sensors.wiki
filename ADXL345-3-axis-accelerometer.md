@@ -3,9 +3,9 @@
 **FEATURES:**
 * Ultralow power: as low as 23 µA in measurement mode and 0.1 µA in standby mode at VS = 2.5 V (typical)
 * Power consumption scales automatically with bandwidth
-> User-selectable resolution
->  Fixed 10-bit resolution
-> Full resolution, where resolution increases with g range, up to 13-bit resolution at ±16 g (maintaining 4 mg/LSB scale factor in all g ranges)
+* User-selectable resolution
+   * Fixed 10-bit resolution
+   * Full resolution, where resolution increases with g range, up to 13-bit resolution at ±16 g (maintaining 4 mg/LSB scale factor in all g ranges)
 * Embedded memory management system with FIFO technology minimizes host processor load
 * Single tap/double tap detection
 * Activity/inactivity monitoring
@@ -17,6 +17,6 @@
 * Measurement ranges selectable via serial command
 * Bandwidth selectable via serial command 
 
-
+> Specification: https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL345.pdf
 
 ## Register
