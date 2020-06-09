@@ -43,7 +43,7 @@ The register of BW_Rate is `0x2c`
 SAMPLE CODE SNIPPET:
 
 # Select bandwidth rate register: 0x2C
-# 0x0A = Normal mode, Output data rate = 100 Hz
+# 0x0A = Normal mode, Output data rate = 100 Hz (bin 1010 = hex 0x0A)
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2C, 0x0A) 
 ```
 
