@@ -20,3 +20,23 @@
 
 ## Register
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/Registermap-ADXL345-accelerometer.png)
+
+### Adress of ADXL345
+The adress of ADXL345 is ´0x53´
+
+
+### BW_RATE (Sampling Time Selection Register)
+
+### DATAX (X-Axis Data)
+
+### DATAY (Y-Axis Data)
+
+### DATAZ (Z-Axis Data)
+
+### DATA_FORMAT (Data Format Control)
+
+### POWER_CTL (Power-Saving Features Control)
+
+### INT_ENABLE (Interrupt Enable Control)
+
+### INT_Source (Source of Interrupts)
