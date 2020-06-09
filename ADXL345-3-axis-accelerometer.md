@@ -64,7 +64,6 @@ SAMPLE CODE SNIPPET:
 
 # Select power control register: 0x2D
 # Auto Sleep disable { 0x08 (hex) = 1000 (bin) }
-
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ```
 
@@ -74,9 +73,10 @@ The register of BW_Rate is `0x31`
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Data_Format.png)
 
 **SELF_TEST Bit**
+
 A setting of 1 in the SELF_TEST bit applies a self-test force to the sensor, causing a shift in the output data. A value of 0 disables the self-test force.
 
-**SPI Bit** 
+**SPI Bit**
 A value of 1 in the SPI bit sets the device to 3-wire SPI mode, and a value of 0 sets the device to 4-wire SPI mode. 
 
 **INT_INVERT Bit**
@@ -95,7 +95,7 @@ A setting of 1 in the justify bit selects left-justified (MSB) mode, and a setti
 SAMPLE CODE SNIPPET:
 
 # Select data format register: 0x31
-# 0x08(08) Self test disabled, 4-wire interface
+# { 0x08 (hex) = 0000 1000 (bin) } Self test disabled, 4-wire interface
 
 # Full resolution, Range = +/-2g
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x31, 0x08)
