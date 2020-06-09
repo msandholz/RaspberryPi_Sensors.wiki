@@ -19,4 +19,4 @@
 > Specification: https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL345.pdf
 
 ## Register
-`table```
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/Registermap-ADXL345-accelerometer.png)
