@@ -22,7 +22,7 @@
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/Registermap-ADXL345-accelerometer.png)
 
 ### Adress of ADXL345
-The adress of ADXL345 is ´0x53´
+The adress of ADXL345 is `0x53`
 
 
 ### BW_RATE (Sampling Time Selection Register)
