@@ -45,6 +45,31 @@ SAMPLE CODE SNIPPET:
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2C, 0x0A) 
 ```
 
+### POWER_CTL (Power-Saving Features Control)
+The register of POWER_CTL is `0x2d`
+
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Power_CTL.png)
+
+**Auto Sleep Mode**
+Additional power can be saved if the ADXL345 automatically switches to sleep mode during periods of inactivity. To enable
+this feature, set the THRESH_INACT register (Address 0x25) and the TIME_INACT register (Address 0x26) each to a value
+that signifies inactivity (the appropriate value depends on the application), and then set the AUTO_SLEEP bit (Bit D4) and the link bit (Bit D5) in the POWER_CTL register (Address 0x2D).
+Current consumption at the sub-12.5 Hz data rates that are used in this mode is typically 23 µA for a VS of 2.5 V.
+
+**Standby Mode**
+For even lower power operation, standby mode can be used. Instandby mode, current consumption is reduced to 0.1 µA (typical). In this mode, no measurements are made. Enter standby mode by clearing the measure bit (Bit D3) in the POWER_CTL register (Address 0x2D). Placing the device into standby mode preserves the contents of FIFO.
+
+
+```
+SAMPLE CODE SNIPPET:
+
+# Select power control register: 0x2D
+# Auto Sleep disable { 0x08 (hex) = 1000 (bin) }
+
+bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
+```
+
+
 ### DATAX (X-Axis Data)
 Reading acceleration on x-axis in register LSB `0x32` and MSB `0x33`
 
@@ -108,29 +133,7 @@ SAMPLE CODE SNIPPET:
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ```
 
-### POWER_CTL (Power-Saving Features Control)
-The register of POWER_CTL is `0x2d`
 
-![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Power_CTL.png)
-
-**Auto Sleep Mode**
-Additional power can be saved if the ADXL345 automatically switches to sleep mode during periods of inactivity. To enable
-this feature, set the THRESH_INACT register (Address 0x25) and the TIME_INACT register (Address 0x26) each to a value
-that signifies inactivity (the appropriate value depends on the application), and then set the AUTO_SLEEP bit (Bit D4) and the link bit (Bit D5) in the POWER_CTL register (Address 0x2D).
-Current consumption at the sub-12.5 Hz data rates that are used in this mode is typically 23 µA for a VS of 2.5 V.
-
-**Standby Mode**
-For even lower power operation, standby mode can be used. Instandby mode, current consumption is reduced to 0.1 µA (typical). In this mode, no measurements are made. Enter standby mode by clearing the measure bit (Bit D3) in the POWER_CTL register (Address 0x2D). Placing the device into standby mode preserves the contents of FIFO.
-
-
-```
-SAMPLE CODE SNIPPET:
-
-# Select power control register: 0x2D
-# Auto Sleep disable { 0x08 (hex) = 1000 (bin) }
-
-bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
-```
 
 
 ### INT_ENABLE (Interrupt Enable Control)
