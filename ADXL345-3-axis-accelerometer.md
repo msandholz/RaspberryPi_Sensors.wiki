@@ -35,6 +35,12 @@ DEVICE_ADDRESS = 0x53
 ## BW_RATE (Sampling Time Selection Register)
 The register of BW_Rate is `0x2c`
 
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-0x2c.png)
+
+**LOW_POWER Bit**
+A setting of 0 in the LOW_POWER bit selects normal operation, and a setting of 1 selects reduced power operation, which has somewhat higher noise (see the Power Modes section for details).
+
+**Rate Bits**
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-BW_Rate.png)
 
 ```
