@@ -21,7 +21,7 @@
 ## Register
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Registermap.png)
 
-### Adress of ADXL345
+## Adress of ADXL345
 The adress of ADXL345 is `0x53`
 
 ```
@@ -32,7 +32,7 @@ i2c_bus = smbus.SMBus(1)    # Get I2C bus: 0 = /dev/i2c-0 , 1 = /dev/i2c-1
 DEVICE_ADDRESS = 0x53  
 ```
 
-### BW_RATE (Sampling Time Selection Register)
+## BW_RATE (Sampling Time Selection Register)
 The register of BW_Rate is `0x2c`
 
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-BW_Rate.png)
@@ -45,7 +45,7 @@ SAMPLE CODE SNIPPET:
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2C, 0x0A) 
 ```
 
-### POWER_CTL (Power-Saving Features Control)
+## POWER_CTL (Power-Saving Features Control)
 The register of POWER_CTL is `0x2d`
 
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Power_CTL.png)
@@ -59,7 +59,6 @@ Current consumption at the sub-12.5 Hz data rates that are used in this mode is 
 **Standby Mode**
 For even lower power operation, standby mode can be used. Instandby mode, current consumption is reduced to 0.1 µA (typical). In this mode, no measurements are made. Enter standby mode by clearing the measure bit (Bit D3) in the POWER_CTL register (Address 0x2D). Placing the device into standby mode preserves the contents of FIFO.
 
-
 ```
 SAMPLE CODE SNIPPET:
 
@@ -68,6 +67,10 @@ SAMPLE CODE SNIPPET:
 
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ```
+
+
+
+
 
 
 ### DATAX (X-Axis Data)
