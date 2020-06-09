@@ -126,8 +126,8 @@ For even lower power operation, standby mode can be used. Instandby mode, curren
 ```
 SAMPLE CODE SNIPPET:
 
-# Select power control register 0x2D
-# 0x08 Auto Sleep disable
+# Select power control register: 0x2D
+# Auto Sleep disable { 0x08 (hex) = 1000 (bin) }
 
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ```
