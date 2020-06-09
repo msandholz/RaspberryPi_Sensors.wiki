@@ -37,8 +37,6 @@ The register of BW_Rate is `0x2c`
 
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-BW_Rate.png)
 
-
-
 ```
 SAMPLE CODE SNIPPET:
 
@@ -47,13 +45,56 @@ SAMPLE CODE SNIPPET:
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2C, 0x0A) 
 ```
 
-
-
 ### DATAX (X-Axis Data)
+Reading acceleration on x-axis in register LSB `0x32` and MSB `0x33`
+
+```
+SAMPLE CODE SNIPPET:
+
+# Read data back from X-Axis LSB (0x32) and X-Axis MSB (0x33)
+data0 = bus.read_byte_data(_DEVICE_ADDRESS_, 0x32)
+data1 = bus.read_byte_data(_DEVICE_ADDRESS_, 0x33)
+
+# Convert the data to 10-bits
+xAccl = ((data1 & 0x03) * 256) + data0
+
+if xAccl > 511 :
+    xAccl -= 1024
+```
 
 ### DATAY (Y-Axis Data)
+Reading acceleration on y-axis in register LSB `0x34` and MSB `0x35`
+
+```
+SAMPLE CODE SNIPPET:
+
+# Read data back from Y-Axis LSB (0x34) and Y-Axis MSB (0x35)
+data0 = bus.read_byte_data(0x53, 0x34)
+data1 = bus.read_byte_data(0x53, 0x35)
+
+# Convert the data to 10-bits
+yAccl = ((data1 & 0x03) * 256) + data0
+
+if yAccl > 511 :
+    yAccl -= 1024
+```
 
 ### DATAZ (Z-Axis Data)
+Reading acceleration on z-axis in register LSB `0x36` and MSB `0x37`
+
+```
+SAMPLE CODE SNIPPET:
+
+# Read data back from Y-Axis LSB (0x36) and Y-Axis MSB (0x37)
+data0 = bus.read_byte_data(0x53, 0x36)
+data1 = bus.read_byte_data(0x53, 0x37)
+
+# Convert the data to 10-bits
+yAccl = ((data1 & 0x03) * 256) + data0
+
+if yAccl > 511 :
+    yAccl -= 1024
+```
 
 ### DATA_FORMAT (Data Format Control)
 
