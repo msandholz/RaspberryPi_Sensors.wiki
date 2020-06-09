@@ -68,6 +68,23 @@ SAMPLE CODE SNIPPET:
 bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
 ```
 
+### DATA_FORMAT (Data Format Control)
+The register of BW_Rate is `0x31`
+
+
+
+```
+SAMPLE CODE SNIPPET:
+
+# Select data format register, 0x31(49)
+# 0x08(08) Self test disabled, 4-wire interface
+
+# Full resolution, Range = +/-2g
+bus.write_byte_data(_DEVICE_ADDRESS_, 0x31, 0x08)
+```
+
+
+
 
 
 
@@ -123,20 +140,6 @@ yAccl = ((data1 & 0x03) * 256) + data0
 if yAccl > 511 :
     yAccl -= 1024
 ```
-
-### DATA_FORMAT (Data Format Control)
-The register of BW_Rate is `0x2c`
-
-```
-SAMPLE CODE SNIPPET:
-
-# Select power control register 0x2D
-# 0x08 Auto Sleep disable
-
-bus.write_byte_data(_DEVICE_ADDRESS_, 0x2D, 0x08)
-```
-
-
 
 
 ### INT_ENABLE (Interrupt Enable Control)
