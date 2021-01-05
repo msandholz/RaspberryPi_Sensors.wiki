@@ -25,6 +25,14 @@ i2c_bus = smbus.SMBus(1)    # Get I2C bus: 0 = /dev/i2c-0 , 1 = /dev/i2c-1
 DEVICE_ADDRESS = 0x68  
 ```
 
+## Sample Rate Divider
+The register of SMPRT_DIV is `0x19`
+
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Sample_Rate_Divider.png)
+
+
+
+
 ## Gyroscope Configuration
 The register of GYRO_CONFIG is `0x1B`
 
