@@ -42,3 +42,10 @@ The register of ACCEL_CONFIG is `0x1C`
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Accelerator_Config_Register_Values.png)
 
 
+## Themometer Configuration
+The register of ACCEL_CONFIG is `0x1C`
+
+Die Temperatur in Grad C für einen gegebenen Registerwert kann wie folgt berechnet werden:
+Temperatur in Grad C = (TEMP_OUT Registerwert als vorzeichenbehaftete Größe) / 340 + 36,53
+
+Bitte beachten Sie, dass die Mathematik in der obigen Gleichung dezimal ist.
