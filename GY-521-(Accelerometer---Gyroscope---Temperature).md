@@ -9,8 +9,7 @@
 * Gyroscope readings are in degrees per second (dps) unit; Accelerometer readings are in g unit.
 
 > Specification: https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf
-
-> More Information: https://elektro.turanis.de/html/prj075/index.html
+> Further Information: https://elektro.turanis.de/html/prj075/index.html
 
 ## Register
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Registermap.png)
