@@ -13,13 +13,13 @@
 ## Register
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Registermap.png)
 
-## Adress of ADXL345
-The adress of ADXL345 is `0x53`
+## Adress of MPU6050
+The adress of MPU6050 is `0x68`
 
 ```
 SAMPLE CODE SNIPPET:
 
 import smbus
 i2c_bus = smbus.SMBus(1)    # Get I2C bus: 0 = /dev/i2c-0 , 1 = /dev/i2c-1
-DEVICE_ADDRESS = 0x53  
+DEVICE_ADDRESS = 0x68  
 ```
