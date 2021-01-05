@@ -50,7 +50,7 @@ The register of ACCEL_CONFIG is `0x1C`
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Accelerator_Config_Register_Values.png)
 
 
-## Themometer Configuration
+## Thermometer Configuration
 The register of ACCEL_CONFIG is `0x1C`
 
 The temperature in degrees C for a given register value may be computed as:
