@@ -28,11 +28,17 @@ DEVICE_ADDRESS = 0x68
 ## Gyroscope Configuration
 The register of GYRO_CONFIG is `0x1B`
 
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
+
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
+
 
 ## Accelerometer Configuration
 The register of ACCEL_CONFIG is `0x1C`
 
 
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
 
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
 
 
