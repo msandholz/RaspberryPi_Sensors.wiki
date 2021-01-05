@@ -14,7 +14,7 @@
 ## Output-Register
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
 
-### Temperature Measurement:
+### Temperature Measurement (TEMP_OUT_H and TEMP_OUT_L):
 The temperature in degrees C for a given register value may be computed as:
 
 **Temperature in degrees C = (TEMP_OUT Register Value as a signed quantity)/340 + 36.53**
