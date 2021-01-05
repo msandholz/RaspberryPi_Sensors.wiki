@@ -11,7 +11,7 @@
 > Specification: https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf
 > Further Information: https://elektro.turanis.de/html/prj075/index.html
 
-## Register
+## Output-Register
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
 
 ## Adress of MPU6050
