@@ -14,6 +14,12 @@
 ## Output-Register
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
 
+### Temperature Measurement:
+The temperature in degrees C for a given register value may be computed as:
+
+**Temperature in degrees C = (TEMP_OUT Register Value as a signed quantity)/340 + 36.53**
+
+Please note that the math in the above equation is in decimal!
 
 
 ## Adress of MPU6050
@@ -31,13 +37,6 @@ DEVICE_ADDRESS = 0x68
 The register of SMPRT_DIV is `0x19`
 
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Sample_Rate_Divider.png)
-
-### Temperature Measurement:
-The temperature in degrees C for a given register value may be computed as:
-
-**Temperature in degrees C = (TEMP_OUT Register Value as a signed quantity)/340 + 36.53**
-
-Please note that the math in the above equation is in decimal!
 
 
 ## Gyroscope Configuration
