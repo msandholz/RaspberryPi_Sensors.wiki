@@ -45,8 +45,8 @@ The register of ACCEL_CONFIG is `0x1C`
 ## Themometer Configuration
 The register of ACCEL_CONFIG is `0x1C`
 
-Die Temperatur in Grad C für einen gegebenen Registerwert kann wie folgt berechnet werden:
+The temperature in degrees C for a given register value may be computed as:
 
-Temperatur in Grad C = (TEMP_OUT Registerwert als vorzeichenbehaftete Größe) / 340 + 36,53
+**Temperature in degrees C = (TEMP_OUT Register Value as a signed quantity)/340 + 36.53**
 
-Bitte beachten Sie, dass die Mathematik in der obigen Gleichung dezimal ist.
+Please note that the math in the above equation is in decimal!
