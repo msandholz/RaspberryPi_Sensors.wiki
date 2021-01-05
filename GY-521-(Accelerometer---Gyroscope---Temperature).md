@@ -24,3 +24,15 @@ import smbus
 i2c_bus = smbus.SMBus(1)    # Get I2C bus: 0 = /dev/i2c-0 , 1 = /dev/i2c-1
 DEVICE_ADDRESS = 0x68  
 ```
+
+## Gyroscope Configuration
+The register of GYRO_CONFIG is `0x1B`
+
+
+## Accelerometer Configuration
+The register of ACCEL_CONFIG is `0x1C`
+
+
+
+
+
