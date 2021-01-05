@@ -12,7 +12,7 @@
 > Further Information: https://elektro.turanis.de/html/prj075/index.html
 
 ## Register
-![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/ADXL345-Registermap.png)
+![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
 
 ## Adress of MPU6050
 The adress of MPU6050 is `0x68`
