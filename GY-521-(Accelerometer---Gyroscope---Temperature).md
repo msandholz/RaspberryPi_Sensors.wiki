@@ -15,6 +15,8 @@
 ## Output-Register
 ![](https://github.com/msandholz/RaspberryPi_Sensors/blob/master/images/GY521_Output_Registers.png)
 
+> Note: Register Names ending in _H and _L contain the high and low bytes, respectively, of an internal register value. 
+
 ### Temperature Measurement (TEMP_OUT_H and TEMP_OUT_L):
 The temperature in degrees C for a given register value may be computed as:
 
