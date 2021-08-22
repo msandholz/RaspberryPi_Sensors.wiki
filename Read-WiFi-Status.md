@@ -1,5 +1,7 @@
-Read the WiFi-Parameters:
+# Read the WiFi-Parameters:
 
+```
+#!/usr/bin/python
 class WiFi_lib:
     def get_IWLIST(self, matchCriteria, command):
         out = str(subprocess.check_output(["iwlist", "wlan0", command]))
@@ -44,3 +46,5 @@ class WiFi_lib:
         wifi_Bitrate = self.get_IWLIST("Current Bit Rate=", "bitrate")
 
         return {"Wifi_SSID": wifi_SSID, "Wifi_Channel": wifi_Channel, "Wifi_Signal" : wifi_Signal, "Wifi_Quality" : wifi_Quality, "Wifi_Bitrate" : wifi_Bitrate}
+
+```
