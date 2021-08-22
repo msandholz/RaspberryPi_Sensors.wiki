@@ -43,4 +43,4 @@ class WiFi_lib:
         wifi_Quality = self.get_Wifi_Quality()
         wifi_Bitrate = self.get_IWLIST("Current Bit Rate=", "bitrate")
 
-        return {"Wifi_SSID": wifi_SSID, "Wifi_Channel": wifi_Channel, "Wifi_Signal" : wifi_Signal, "Wifi_Quality" : wifi_Quality, "Wifi_Bitrate" : wifi_Bitrate}``
+        return {"Wifi_SSID": wifi_SSID, "Wifi_Channel": wifi_Channel, "Wifi_Signal" : wifi_Signal, "Wifi_Quality" : wifi_Quality, "Wifi_Bitrate" : wifi_Bitrate}
