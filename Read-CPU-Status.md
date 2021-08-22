@@ -1,7 +1,7 @@
 # Read CPE Status
 
 ```
-
+#!/usr/bin/python
 class CPU_lib:
     def __init__(self):
         self.retval = str(subprocess.check_output(["ps", "-C","octoprint"]))
